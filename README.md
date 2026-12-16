@@ -18,7 +18,7 @@ Nobian Craft is an independent project. It is not affiliated with or endorsed by
 
 ## Download
 
-Get the app for Macs with Apple Silicon (macOS 11 or later) from the [latest release](https://github.com/louisdoering/nobian-craft/releases/latest), unzip it and move it to Applications.
+Get the installer for Macs with Apple Silicon (macOS 11 or later) from the [latest release](https://github.com/louisdoering/nobian-craft/releases/latest). Open the `.dmg` file and drag **Nobian Craft** onto the **Applications** folder.
 
 The app is not notarized by Apple, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and choose "Open Anyway".
 
