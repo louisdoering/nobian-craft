@@ -16,6 +16,12 @@ Nobion Craft is an independent project. It is not affiliated with or endorsed by
 - Chat with a local model through [Ollama](https://ollama.com) (optional)
 - English, German, French and Chinese
 
+## Download
+
+Get the app for Macs with Apple Silicon (macOS 11 or later) from the [latest release](https://github.com/louisdoering/nobion-craft/releases/latest), unzip it and move it to Applications.
+
+The app is not notarized by Apple, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and choose "Open Anyway".
+
 ## Build and run
 
 Install [Rust](https://rustup.rs), then:

@@ -92,6 +92,8 @@ fn run(options: Options) -> Result<(), Box<dyn std::error::Error>> {
     let quiet = options.screenshot.is_some();
     let mut viewport = egui::ViewportBuilder::default()
         .with_title("Nobion Craft")
+        // Leeres Icon: macOS zeigt dann das Symbol aus dem App-Paket.
+        .with_icon(egui::IconData::default())
         .with_inner_size([1280.0, 820.0])
         .with_min_inner_size([760.0, 480.0]);
     if quiet {
