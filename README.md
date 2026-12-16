@@ -1,0 +1,41 @@
+# Nobion Craft
+
+A calm note app written in Rust: plain Markdown files, links between pages, a graph view, and a built-in "Second Brain" that your AI agents can read and write.
+
+Nobion Craft is an independent project. It is not affiliated with or endorsed by Notion or Obsidian.
+
+![Nobion Craft home screen](docs/screenshot.png)
+
+## Features
+
+- Block editor; every page is a normal Markdown file on your disk
+- Links, backlinks and a configurable graph view
+- Tables, boards and a canvas
+- Second Brain: a place for what your AI agents should remember, kept together with your notes or apart from them
+- MCP server for AI agents (`nobion-craft mcp --vault <folder>`), with one-click setup for the Claude app, Claude Code, Codex and Hermes
+- Chat with a local model through [Ollama](https://ollama.com) (optional)
+- English, German, French and Chinese
+
+## Build and run
+
+Install [Rust](https://rustup.rs), then:
+
+```sh
+git clone https://github.com/louisdoering/nobion-craft
+cd nobion-craft
+cargo run --release
+```
+
+Run the tests with `cargo test`.
+
+## Status
+
+Early version, developed and tried on macOS only. Of the AI programs, only Claude Code has been tried with a real installation. The French and Chinese texts have not been proofread by native speakers. Code comments are written in German.
+
+## Where your data is
+
+Notes are stored in `Documents/Nobion Craft` in your home folder unless you pick another folder. Settings are stored in `~/Library/Application Support/Nobion Craft` on macOS.
+
+## License
+
+Free and open source under the [GNU General Public License v3.0](LICENSE). You may use, change and share it; if you pass on a changed version, it has to stay open source under the same license.

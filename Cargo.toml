@@ -1,0 +1,29 @@
+[package]
+name = "nobion-craft"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "A calm Markdown note app with links, a graph view and a memory for your AI agents"
+repository = "https://github.com/louisdoering/nobion-craft"
+
+[dependencies]
+chrono = "0.4.46"
+eframe = "0.38.1"
+egui = "0.38.1"
+png = "0.18.1"
+rfd = "0.18.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+winit = "0.30"
+
+[profile.dev]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = true
+codegen-units = 1
