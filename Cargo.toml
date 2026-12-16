@@ -1,10 +1,10 @@
 [package]
-name = "nobion-craft"
+name = "nobian-craft"
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-only"
 description = "A calm Markdown note app with links, a graph view and a memory for your AI agents"
-repository = "https://github.com/louisdoering/nobion-craft"
+repository = "https://github.com/louisdoering/nobian-craft"
 
 [dependencies]
 chrono = "0.4.46"

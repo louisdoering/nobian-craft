@@ -373,7 +373,7 @@ fn random_typing_and_clicking_in_the_editor() {
 #[test]
 fn random_clicking_through_the_whole_app() {
     for run in 0..60 {
-        let root = std::env::temp_dir().join(format!("nobion-craft-fuzz-{}-{run}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("nobian-craft-fuzz-{}-{run}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let mut app = App::new(Options {
             vault: Some(root.clone()),

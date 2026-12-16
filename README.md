@@ -1,10 +1,10 @@
-# Nobion Craft
+# Nobian Craft
 
 A calm note app written in Rust: plain Markdown files, links between pages, a graph view, and a built-in "Second Brain" that your AI agents can read and write.
 
-Nobion Craft is an independent project. It is not affiliated with or endorsed by Notion or Obsidian.
+Nobian Craft is an independent project. It is not affiliated with or endorsed by Notion or Obsidian.
 
-![Nobion Craft home screen](docs/screenshot.png)
+![Nobian Craft home screen](docs/screenshot.png)
 
 ## Features
 
@@ -12,13 +12,13 @@ Nobion Craft is an independent project. It is not affiliated with or endorsed by
 - Links, backlinks and a configurable graph view
 - Tables, boards and a canvas
 - Second Brain: a place for what your AI agents should remember, kept together with your notes or apart from them
-- MCP server for AI agents (`nobion-craft mcp --vault <folder>`), with one-click setup for the Claude app, Claude Code, Codex and Hermes
+- MCP server for AI agents (`nobian-craft mcp --vault <folder>`), with one-click setup for the Claude app, Claude Code, Codex and Hermes
 - Chat with a local model through [Ollama](https://ollama.com) (optional)
 - English, German, French and Chinese
 
 ## Download
 
-Get the app for Macs with Apple Silicon (macOS 11 or later) from the [latest release](https://github.com/louisdoering/nobion-craft/releases/latest), unzip it and move it to Applications.
+Get the app for Macs with Apple Silicon (macOS 11 or later) from the [latest release](https://github.com/louisdoering/nobian-craft/releases/latest), unzip it and move it to Applications.
 
 The app is not notarized by Apple, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and choose "Open Anyway".
 
@@ -27,8 +27,8 @@ The app is not notarized by Apple, so macOS blocks it the first time. Open it on
 Install [Rust](https://rustup.rs), then:
 
 ```sh
-git clone https://github.com/louisdoering/nobion-craft
-cd nobion-craft
+git clone https://github.com/louisdoering/nobian-craft
+cd nobian-craft
 cargo run --release
 ```
 
@@ -40,7 +40,7 @@ Early version, developed and tried on macOS only. Of the AI programs, only Claud
 
 ## Where your data is
 
-Notes are stored in `Documents/Nobion Craft` in your home folder unless you pick another folder. Settings are stored in `~/Library/Application Support/Nobion Craft` on macOS.
+Notes are stored in `Documents/Nobian Craft` in your home folder unless you pick another folder. Settings are stored in `~/Library/Application Support/Nobian Craft` on macOS.
 
 ## License
 

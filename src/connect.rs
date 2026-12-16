@@ -1,4 +1,4 @@
-//! Ein-Klick-Verbindung: trägt Nobion Craft als MCP-Server in die KI-Programme ein.
+//! Ein-Klick-Verbindung: trägt Nobian Craft als MCP-Server in die KI-Programme ein.
 //! Vor jeder Änderung an einer fremden Datei entsteht eine Sicherungskopie; was nicht sicher
 //! gelesen werden kann, bleibt unangetastet.
 
@@ -8,7 +8,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-const NAME: &str = "nobion-craft";
+const NAME: &str = "nobian-craft";
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Tool {
@@ -399,12 +399,12 @@ mod tests {
     use super::*;
 
     fn setup(name: &str) -> Setup {
-        let home = std::env::temp_dir().join(format!("nobion-craft-connect-{}-{name}", std::process::id()));
+        let home = std::env::temp_dir().join(format!("nobian-craft-connect-{}-{name}", std::process::id()));
         let _ = fs::remove_dir_all(&home);
         fs::create_dir_all(&home).unwrap();
         Setup {
             home,
-            exe: "/Applications/My Apps/nobion-craft".into(),
+            exe: "/Applications/My Apps/nobian-craft".into(),
             root: "/notes \"x\"".into(),
         }
     }
@@ -442,8 +442,8 @@ mod tests {
         Tool::Codex.connect(&s).unwrap();
         Tool::Codex.connect(&s).unwrap();
         let now = fs::read_to_string(&file).unwrap();
-        assert_eq!(now.matches("[mcp_servers.nobion-craft]").count(), 1);
-        assert!(now.starts_with("model = \"x\"\n\n[mcp_servers.other]\ncommand = \"o\"\n\n[mcp_servers.nobion-craft]\n"));
+        assert_eq!(now.matches("[mcp_servers.nobian-craft]").count(), 1);
+        assert!(now.starts_with("model = \"x\"\n\n[mcp_servers.other]\ncommand = \"o\"\n\n[mcp_servers.nobian-craft]\n"));
         assert!(Tool::Codex.connected(&s.home));
         Tool::Codex.disconnect(&s.home).unwrap();
         assert_eq!(
@@ -462,8 +462,8 @@ mod tests {
         Tool::Hermes.connect(&s).unwrap();
         Tool::Hermes.connect(&s).unwrap();
         let now = fs::read_to_string(&file).unwrap();
-        assert_eq!(now.matches("nobion-craft:").count(), 1);
-        assert!(now.contains("\n    nobion-craft:\n        command: "));
+        assert_eq!(now.matches("nobian-craft:").count(), 1);
+        assert!(now.contains("\n    nobian-craft:\n        command: "));
         assert!(now.contains("    other:\n        command: o\n") && now.contains("skills: []"));
         assert!(Tool::Hermes.connected(&s.home));
         Tool::Hermes.disconnect(&s.home).unwrap();

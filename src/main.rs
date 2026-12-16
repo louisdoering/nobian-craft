@@ -1,7 +1,7 @@
-//! Nobion Craft: Notizen wie in Notion, Verlinkungen wie in Obsidian, Gedächtnis für KI-Agenten.
+//! Nobian Craft: Notizen wie in Notion, Verlinkungen wie in Obsidian, Gedächtnis für KI-Agenten.
 //!
-//! `nobion-craft`                       öffnet die App
-//! `nobion-craft mcp [--vault ORDNER]`  MCP-Server für KI-Agenten
+//! `nobian-craft`                       öffnet die App
+//! `nobian-craft mcp [--vault ORDNER]`  MCP-Server für KI-Agenten
 
 mod app;
 mod brain;
@@ -77,13 +77,13 @@ fn main() {
     if serve_mcp {
         let root = options.vault.unwrap_or_else(|| settings::Settings::load().vault_path());
         if let Err(e) = mcp::serve(root) {
-            eprintln!("nobion-craft mcp: {e}");
+            eprintln!("nobian-craft mcp: {e}");
             std::process::exit(1);
         }
         return;
     }
     if let Err(e) = run(options) {
-        eprintln!("Nobion Craft konnte nicht starten: {e}");
+        eprintln!("Nobian Craft konnte nicht starten: {e}");
         std::process::exit(1);
     }
 }
@@ -91,7 +91,7 @@ fn main() {
 fn run(options: Options) -> Result<(), Box<dyn std::error::Error>> {
     let quiet = options.screenshot.is_some();
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title("Nobion Craft")
+        .with_title("Nobian Craft")
         // Leeres Icon: macOS zeigt dann das Symbol aus dem App-Paket.
         .with_icon(egui::IconData::default())
         .with_inner_size([1280.0, 820.0])
@@ -122,7 +122,7 @@ fn run(options: Options) -> Result<(), Box<dyn std::error::Error>> {
     }
     let app = app::App::new(options)?;
     eframe::run_native(
-        "Nobion Craft",
+        "Nobian Craft",
         native,
         Box::new(move |cc| {
             theme::install_fonts(&cc.egui_ctx);

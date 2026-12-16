@@ -132,7 +132,7 @@ fn system_prompt(vault: &Vault, q: &Question) -> String {
     };
     let today = chrono::Local::now().format("%Y-%m-%d");
     let mut text = format!(
-        "You are the assistant inside Nobion Craft, the user's notes app. Today is {today}. \
+        "You are the assistant inside Nobian Craft, the user's notes app. Today is {today}. \
          Answer in {language} unless the user writes in another language. Be brief."
     );
     if q.scope.settings.brain {
@@ -277,7 +277,7 @@ fn converse(
                 .find_map(|k| arguments[*k].as_str())
                 .unwrap_or("")
                 .to_string();
-            let agent = format!("Nobion Craft chat ({})", q.model);
+            let agent = format!("Nobian Craft chat ({})", q.model);
             let result = mcp::call(&mut vault, &q.scope, &agent, &name, &arguments).unwrap_or_else(|e| e);
             send(Event::Tool {
                 name: name.clone(),
@@ -326,7 +326,7 @@ mod tests {
 
     #[test]
     fn model_saves_a_memory_through_tools() {
-        let root = std::env::temp_dir().join(format!("nobion-craft-chat-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("nobian-craft-chat-{}", std::process::id()));
         let call = json!({"message": {"content": "", "tool_calls": [{"function": {"name": "brain_remember",
             "arguments": {"name": "Tea", "type": "preference", "summary": "Likes green tea", "text": "Green."}}}]},
             "done": true});

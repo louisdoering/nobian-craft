@@ -154,9 +154,9 @@ pub fn home() -> PathBuf {
 
 fn file() -> PathBuf {
     let base = if cfg!(target_os = "macos") {
-        home().join("Library/Application Support/Nobion Craft")
+        home().join("Library/Application Support/Nobian Craft")
     } else {
-        home().join(".config/nobion-craft")
+        home().join(".config/nobian-craft")
     };
     base.join("einstellungen.json")
 }
@@ -186,7 +186,7 @@ impl Settings {
     }
 
     pub fn vault_path(&self) -> PathBuf {
-        self.vault.clone().unwrap_or_else(|| home().join("Documents/Nobion Craft"))
+        self.vault.clone().unwrap_or_else(|| home().join("Documents/Nobian Craft"))
     }
 
     /// Ist die Seite oder ihr Ordner für die KI ausgewählt?

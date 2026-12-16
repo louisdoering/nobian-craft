@@ -1162,7 +1162,7 @@ mod tests {
 
     #[test]
     fn filters_change_what_is_shown() {
-        let dir = std::env::temp_dir().join(format!("nobion-craft-graph-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("nobian-craft-graph-{}", std::process::id()));
         let mut vault = Vault::open(dir.clone()).unwrap();
         vault.write("A.md", "[[B]] [[Not there]] #red").unwrap();
         vault.write("B.md", "[[C]]").unwrap();

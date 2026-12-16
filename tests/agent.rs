@@ -24,7 +24,7 @@ fn agent_remembers_and_finds() {
         call(6, "brain_read", json!({"name": "Lieblingsfarbe"})),
         call(7, "brain_read", json!({"name": "../../../etc/hosts"})),
     ];
-    let mut child = Command::new(env!("CARGO_BIN_EXE_nobion-craft"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_nobian-craft"))
         .args(["mcp", "--vault"])
         .arg(&vault)
         // Eigene Einstellungen bleiben außen vor.
@@ -58,7 +58,7 @@ fn agent_remembers_and_finds() {
     assert!(text(5).contains("Blau verwenden"));
     assert_eq!(replies[6]["result"]["isError"], true);
     assert!(
-        std::fs::read_to_string(vault.join(".nobion-craft/agent-log.jsonl"))
+        std::fs::read_to_string(vault.join(".nobian-craft/agent-log.jsonl"))
             .unwrap()
             .contains("Test-Agent")
     );

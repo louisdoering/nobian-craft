@@ -10,7 +10,7 @@ use std::io::Write as _;
 pub const DIR: &str = "Second Brain";
 pub const INDEX: &str = "Second Brain/INDEX.md";
 pub const GUIDE: &str = "Second Brain/AGENTS.md";
-const LOG: &str = ".nobion-craft/agent-log.jsonl";
+const LOG: &str = ".nobian-craft/agent-log.jsonl";
 
 pub struct MemoryType {
     pub key: &'static str,
@@ -459,7 +459,7 @@ pub fn log(vault: &Vault, agent: &str, action: &str, detail: &str) {
         detail: clip(detail, 60),
     };
     let path = vault.root.join(LOG);
-    let _ = std::fs::create_dir_all(vault.root.join(".nobion-craft"));
+    let _ = std::fs::create_dir_all(vault.root.join(".nobian-craft"));
     // Klein halten: bei zu großer Datei neu beginnen.
     if std::fs::metadata(&path).is_ok_and(|m| m.len() > 200_000) {
         let _ = std::fs::remove_file(&path);
@@ -522,7 +522,7 @@ mod tests {
 
     #[test]
     fn remember_search_read() {
-        let dir = std::env::temp_dir().join(format!("nobion-craft-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("nobian-craft-test-{}", std::process::id()));
         let mut v = Vault::open(dir.clone()).unwrap();
         let m = |text, append| Memory {
             name: "Coffee",
@@ -551,7 +551,7 @@ mod tests {
 
     #[test]
     fn scope_limits_what_an_ai_sees_and_old_keys_still_work() {
-        let dir = std::env::temp_dir().join(format!("nobion-craft-scope-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("nobian-craft-scope-{}", std::process::id()));
         let mut v = Vault::open(dir.clone()).unwrap();
         v.write("Diary.md", "secret garden").unwrap();
         v.write("Work/Plan.md", "garden plan").unwrap();

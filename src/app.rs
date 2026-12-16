@@ -152,7 +152,7 @@ impl App {
     pub fn new(options: Options) -> Result<Self, Box<dyn std::error::Error>> {
         let quiet = options.screenshot.is_some();
         // Für Bildschirmfotos ein Wegwerf-Ordner: nichts Persönliches anfassen.
-        let temp_dir = quiet.then(|| std::env::temp_dir().join(format!("nobion-craft-foto-{}", std::process::id())));
+        let temp_dir = quiet.then(|| std::env::temp_dir().join(format!("nobian-craft-foto-{}", std::process::id())));
         let mut settings = if quiet { Settings::default() } else { Settings::load() };
         if options.dark {
             settings.theme = Theme::Dark;
@@ -168,7 +168,7 @@ impl App {
         let root = options
             .vault
             .clone()
-            .or_else(|| temp_dir.as_ref().map(|t| t.join("Nobion Craft")))
+            .or_else(|| temp_dir.as_ref().map(|t| t.join("Nobian Craft")))
             .unwrap_or_else(|| settings.vault_path());
         let mut vault = open_vault(root)?;
         if quiet && options.vault.is_none() {
@@ -781,7 +781,7 @@ impl App {
     pub fn setup(&self) -> Setup {
         Setup {
             home: self.ai_home.clone(),
-            exe: std::env::current_exe().map_or_else(|_| "nobion-craft".into(), |p| p.display().to_string()),
+            exe: std::env::current_exe().map_or_else(|_| "nobian-craft".into(), |p| p.display().to_string()),
             root: self.vault.root.display().to_string(),
         }
     }

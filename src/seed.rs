@@ -118,7 +118,7 @@ fn texts(lang: Lang) -> Examples {
 }
 
 /// Merkzeichen im Notizordner: die Startseiten wurden schon angeboten.
-const STARTED: &str = ".nobion-craft-start";
+const STARTED: &str = ".nobian-craft-start";
 
 /// Drei kurze Startseiten (Name, Inhalt), damit die Seitenleiste nicht leer ist.
 fn starters(lang: Lang) -> [(&'static str, &'static str); 3] {
@@ -292,7 +292,7 @@ pub fn examples(vault: &mut Vault) -> Option<String> {
 const OLD_PAGES: [(&str, &str); 9] = [
     (
         "Willkommen.md",
-        "---\nicon: 👋\ncover: 1\nfavorit: true\ntags: [start]\n---\nNobion Craft: Notizen wie in Notion, verlinkt wie in Obsidian, und ein Gedächtnis für deine KI.\n\n## Probier das aus\n- [ ] Klick irgendwo in den Text und schreib los\n- [ ] Tippe „/“ für Überschriften, Listen, Tabellen und mehr\n- [ ] Tippe „[[“ und verlinke eine andere Seite\n- [x] Diese Seite öffnen\n\n## Gut zu wissen\n> [!tip] Alles gehört dir\n> Jede Seite ist eine einfache Textdatei in deinem Ordner. Nichts liegt in einer Cloud.\n\nSchau dir den [[Projektplan]] an, sammle Gedanken auf der Zeichenfläche oder öffne die [[Ideensammlung]].\nWie deine KI mitliest, steht in [[So funktioniert das Gedächtnis]].\n",
+        "---\nicon: 👋\ncover: 1\nfavorit: true\ntags: [start]\n---\nNobian Craft: Notizen wie in Notion, verlinkt wie in Obsidian, und ein Gedächtnis für deine KI.\n\n## Probier das aus\n- [ ] Klick irgendwo in den Text und schreib los\n- [ ] Tippe „/“ für Überschriften, Listen, Tabellen und mehr\n- [ ] Tippe „[[“ und verlinke eine andere Seite\n- [x] Diese Seite öffnen\n\n## Gut zu wissen\n> [!tip] Alles gehört dir\n> Jede Seite ist eine einfache Textdatei in deinem Ordner. Nichts liegt in einer Cloud.\n\nSchau dir den [[Projektplan]] an, sammle Gedanken auf der Zeichenfläche oder öffne die [[Ideensammlung]].\nWie deine KI mitliest, steht in [[So funktioniert das Gedächtnis]].\n",
     ),
     (
         "Projekte/Projektplan.md",
@@ -401,7 +401,7 @@ mod tests {
 
     #[test]
     fn only_untouched_first_version_files_are_removed() {
-        let dir = std::env::temp_dir().join(format!("nobion-craft-tidy-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("nobian-craft-tidy-{}", std::process::id()));
         let mut v = Vault::open(dir.clone()).unwrap();
         v.write("Willkommen.md", OLD_PAGES[0].1).unwrap();
         v.write("Leseliste.md", "meine eigene Liste").unwrap();
@@ -421,7 +421,7 @@ mod tests {
     #[test]
     fn starter_pages_come_once_and_follow_the_language() {
         i18n::set(Lang::En);
-        let dir = std::env::temp_dir().join(format!("nobion-craft-start-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("nobian-craft-start-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let mut v = Vault::open(dir.clone()).unwrap();
         ensure_brain(&mut v);
@@ -463,7 +463,7 @@ mod tests {
     fn examples_link_to_each_other_in_every_language() {
         for lang in Lang::ALL {
             i18n::set(lang);
-            let dir = std::env::temp_dir().join(format!("nobion-craft-ex-{}-{lang:?}", std::process::id()));
+            let dir = std::env::temp_dir().join(format!("nobian-craft-ex-{}-{lang:?}", std::process::id()));
             let mut v = Vault::open(dir.clone()).unwrap();
             let first = examples(&mut v).unwrap();
             for p in &v.pages {

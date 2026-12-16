@@ -122,7 +122,7 @@ fn header(app: &mut App, ui: &mut Ui, c: &Colors) {
         .vault
         .root
         .file_name()
-        .map_or("Nobion Craft".into(), |n| n.to_string_lossy().to_string());
+        .map_or("Nobian Craft".into(), |n| n.to_string_lossy().to_string());
     ui::elided(
         ui.painter(),
         pos2(badge.right() + 9.0, head.center().y),

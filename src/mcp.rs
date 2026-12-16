@@ -10,7 +10,7 @@ use std::path::PathBuf;
 
 const INSTRUCTIONS: &str = "Persistent memory of the user. Start with brain_index or brain_search, then brain_read only what you need. Save durable facts with brain_remember (same name updates). Never store secrets.";
 
-const OFF: &str = "The user has turned the Second Brain off in Nobion Craft (Settings > Use Second Brain).";
+const OFF: &str = "The user has turned the Second Brain off in Nobian Craft (Settings > Use Second Brain).";
 
 fn tool(name: &str, description: &str, props: Value, required: &[&str]) -> Value {
     json!({
@@ -110,7 +110,7 @@ pub fn handle(vault: &mut Vault, scope: &Scope, agent: &mut String, message: &Va
             Ok(json!({
                 "protocolVersion": params["protocolVersion"].as_str().unwrap_or("2025-06-18"),
                 "capabilities": { "tools": {} },
-                "serverInfo": { "name": "nobion-craft", "version": env!("CARGO_PKG_VERSION") },
+                "serverInfo": { "name": "nobian-craft", "version": env!("CARGO_PKG_VERSION") },
                 "instructions": INSTRUCTIONS
             }))
         }

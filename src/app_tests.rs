@@ -7,7 +7,7 @@ use crate::settings::AiAccess;
 use egui::{Event, PointerButton, Pos2, RawInput, Rect};
 
 fn app(name: &str) -> (App, PathBuf) {
-    let root = std::env::temp_dir().join(format!("nobion-craft-app-{}-{name}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("nobian-craft-app-{}-{name}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let options = Options {
         vault: Some(root.clone()),
