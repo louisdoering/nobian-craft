@@ -42,6 +42,10 @@ Early version, developed and tried on macOS only. Of the AI programs, only Claud
 
 Notes are stored in `Documents/Nobian Craft` in your home folder unless you pick another folder. Settings are stored in `~/Library/Application Support/Nobian Craft` on macOS.
 
+## Contributing
+
+Help is very welcome: bug reports, fixes, translations and design ideas. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. All issues, pull requests and documentation are in English.
+
 ## License
 
 Free and open source under the [GNU General Public License v3.0](LICENSE). You may use, change and share it; if you pass on a changed version, it has to stay open source under the same license.
